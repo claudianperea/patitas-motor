@@ -44,7 +44,6 @@ function verificar(lista, esperado) {
     }
 }
 
-// ===== MINIRETO 2 =====
 
 console.log("=== PRUEBAS DE INSERCIÓN ===");
 
@@ -96,3 +95,146 @@ console.log("Caso 6: correcto");
 
 console.log("Las seis pruebas de inserción fueron exitosas.");
 
+
+console.log("\n=== PRUEBAS DE CASOS BORDE ===");
+
+// Caso 1: eliminar en una lista vacía.
+
+const vacia = new ListaEnlazada();
+
+assert.equal(
+    vacia.eliminar(dato => dato === "A"),
+    null
+);
+
+verificar(vacia, []);
+
+console.log("Caso 1: correcto");
+
+// Caso 2: eliminar el único nodo.
+
+const unica = new ListaEnlazada();
+
+unica.agregarAlFinal("A");
+verificar(unica, ["A"]);
+
+assert.equal(
+    unica.eliminar(dato => dato === "A"),
+    "A"
+);
+
+verificar(unica, []);
+
+console.log("Caso 2: correcto");
+
+// Crear una lista para los demás casos.
+
+const lista3 = new ListaEnlazada();
+
+lista3.agregarAlFinal("A");
+verificar(lista3, ["A"]);
+
+lista3.agregarAlFinal("B");
+verificar(lista3, ["A", "B"]);
+
+lista3.agregarAlFinal("C");
+verificar(lista3, ["A", "B", "C"]);
+
+// Caso 3: eliminar la cabeza.
+
+assert.equal(
+    lista3.eliminar(dato => dato === "A"),
+    "A"
+);
+
+verificar(lista3, ["B", "C"]);
+
+console.log("Caso 3: correcto");
+
+// Caso 4: eliminar la cola.
+
+assert.equal(
+    lista3.eliminar(dato => dato === "C"),
+    "C"
+);
+
+verificar(lista3, ["B"]);
+
+console.log("Caso 4: correcto");
+
+// Caso 5: eliminar un dato inexistente.
+
+assert.equal(
+    lista3.eliminar(dato => dato === "Z"),
+    null
+);
+
+verificar(lista3, ["B"]);
+
+console.log("Caso 5: correcto");
+
+// Caso 6: insertar después de la cola.
+
+assert.equal(
+    lista3.insertarDespuesDe(
+        dato => dato === "B", "C"
+    ),
+    true
+);
+
+verificar(lista3, ["B", "C"]);
+
+console.log("Caso 6: correcto");
+
+console.log("Los seis casos borde fueron exitosos.");
+
+// ===== PRUEBAS ADICIONALES =====
+
+console.log("\n=== PRUEBAS ADICIONALES ===");
+
+// Insertar un nodo intermedio.
+
+assert.equal(
+    lista3.insertarDespuesDe(
+        dato => dato === "B", "X"
+    ),
+    true
+);
+
+verificar(lista3, ["B", "X", "C"]);
+
+// Buscar un dato existente.
+
+assert.equal(
+    lista3.buscar(dato => dato === "X"),
+    "X"
+);
+
+// Buscar un dato inexistente.
+
+assert.equal(
+    lista3.buscar(dato => dato === "Z"),
+    null
+);
+
+// Eliminar un nodo intermedio.
+
+assert.equal(
+    lista3.eliminar(dato => dato === "X"),
+    "X"
+);
+
+verificar(lista3, ["B", "C"]);
+
+// Insertar después de un dato inexistente.
+
+assert.equal(
+    lista3.insertarDespuesDe(
+        dato => dato === "Z", "A"
+    ),
+    false
+);
+
+verificar(lista3, ["B", "C"]);
+
+console.log("Todas las pruebas adicionales fueron exitosas.");
