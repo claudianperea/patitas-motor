@@ -1,4 +1,4 @@
-const Nodo = require("../src/Nodo");
+const { Nodo } = require("../src/Nodo");
 
 const nodo1 = new Nodo({
     fecha: "02/02",
@@ -26,9 +26,11 @@ nodo2.siguiente = nodo3;
 
 const cabeza = nodo1;
 
+console.log("=== HISTORIAL CLÍNICO DE LOLA ===");
+
 let actual = cabeza;
 
-while (actual !== null) {
+while (actual !== null) { //mientras la variable actual esté apuntando a un nodo y no sea null, continúa ejecutando las instrucciones.//
     console.log(actual.dato);
     actual = actual.siguiente;
 }
