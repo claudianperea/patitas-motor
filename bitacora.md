@@ -73,3 +73,19 @@ Medición de 100.000 turnos con Node v24.24.0 y `node pruebas/medir.js`. Los tie
 
 Encolar y desencolar cambian referencias en O(1). push cuesta O(1) amortizado y shift puede mover los elementos restantes en O(n). Vaciar la cola cuesta O(n) y repetir shift puede costar O(n²). Consultar el frente, el tamaño o el estado vacío cuesta O(1) en ambas. Las dos almacenan O(n) datos.
 
+### 06 · Cálculo manual del sábado
+
+Cada consulta ocupa veinte minutos. Al quedar libre el consultorio incorporo las llegadas de ese mismo minuto antes de elegir. Las filas muestran quién espera justo antes de llamar.
+
+|Generales|Urgencias|Paciente|Llegó|Inicio|Espera (min)|
+|---|---|---|---|---|---:|
+|Toby|—|Toby|8:00|8:00|0|
+|Max, Simón|Luna|Luna|8:10|8:20|10|
+|Max, Simón, Nala|Kira|Kira|8:25|8:40|15|
+|Max, Simón, Nala|Rocky|Rocky|9:00|9:00|0|
+|Max, Simón, Nala|—|Max|8:05|9:20|75|
+|Simón, Nala|—|Simón|8:20|9:40|80|
+|Nala|—|Nala|8:40|10:00|80|
+
+Rocky llega justo a las 9:00 y pasa antes que Max. Urgencias promedia 25/3 = 8,33 minutos. Generales promedia 235/4 = 58,75 minutos. La última consulta termina a las 10:20. Las pruebas confirman los siete inicios y esperas calculados.
+
