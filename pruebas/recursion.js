@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict"); // Importa assert para usarlo en este archivo.
-const { ListaEnlazada } = require("../src/ListaEnlazada"); // Importa ListaEnlazada para usarlo en este archivo.
+const { ListaEnlazada } = require("../src/estructuras/ListaEnlazada"); // Importa ListaEnlazada para usarlo en este archivo.
 const { cargar } = require("../src/reporte"); // Importa cargar para usarlo en este archivo.
 const grande = new ListaEnlazada(); // Reserva la lista de estrés inicialmente vacía.
 assert.equal(grande.tamanioRecursivo(),0); // Valida el caso base del tamaño.
@@ -19,9 +19,9 @@ for (const lista of cargar().historiales.values()) { // Prueba Lola, Toby y Mía
         lista.imprimirAlReves(); // Ejecuta la impresión recursiva real.
     } finally { // Restaura la consola incluso ante errores.
         console.log = original; // Devuelve la salida habitual.
-    } // Termina este bloque.
+    } // Termina el bloque de control.
     assert.deepEqual(salida,lista.aArreglo().reverse()); // Compara con la inversión iterativa de una copia.
-} // Termina este bloque.
+} // Termina el ciclo.
 for (let i=0;i<100000;i++) grande.agregarAlFinal({costo:1}); // Construye cien mil visitas.
 assert.equal(grande.obtenerTamanio(),100000); // Confirma que la lista está completa.
 try { // Aísla la prueba de límite del motor.
@@ -30,4 +30,4 @@ try { // Aísla la prueba de límite del motor.
 } catch (error) { // Analiza el límite de ejecución.
     if (!(error instanceof RangeError)) throw error; // Propaga fallos ajenos al desbordamiento.
     console.log(error.name,error.message); // Registra la evidencia del límite de pila.
-} // Termina este bloque.
+} // Termina el bloque de control.

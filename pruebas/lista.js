@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict"); // Importa assert para usarlo en este archivo.
-const { ListaEnlazada } = require("../src/ListaEnlazada"); // Importa ListaEnlazada para usarlo en este archivo.
+const { ListaEnlazada } = require("../src/estructuras/ListaEnlazada"); // Importa ListaEnlazada para usarlo en este archivo.
 function verificar(lista, datos) { // Revisa tanto los valores como los enlaces.
     assert.deepEqual(lista.aArreglo(), datos); // Compara el orden completo.
     assert.equal(lista.cabeza?.dato ?? null, datos[0] ?? null); // Verifica el primer dato.
@@ -8,7 +8,7 @@ function verificar(lista, datos) { // Revisa tanto los valores como los enlaces.
     assert.equal(lista.estaVacia(), !datos.length); // Comprueba el indicador de vacío.
     if (datos.length) assert.equal(lista.cola.siguiente, null); // Descarta enlaces después del final.
     if (datos.length === 1) assert.equal(lista.cabeza, lista.cola); // Exige un único nodo compartido.
-} // Termina este bloque.
+} // Termina la función verificar.
 for (const previos of [[], ["A"], ["A","B"]]) { // Prepara los tres tamaños iniciales.
     for (const inicio of [true,false]) { // Ensaya los dos extremos por separado.
         const lista = new ListaEnlazada(); // Aísla cada escenario.
@@ -16,8 +16,8 @@ for (const previos of [[], ["A"], ["A","B"]]) { // Prepara los tres tamaños ini
         if (inicio) lista.agregarAlInicio("X"); // Prueba la cabeza.
         else lista.agregarAlFinal("X"); // Prueba la cola.
         verificar(lista, inicio ? ["X",...previos] : [...previos,"X"]); // Valida uno de los seis dibujos.
-    } // Termina este bloque.
-} // Termina este bloque.
+    } // Termina el ciclo.
+} // Termina el ciclo.
 const l = new ListaEnlazada(); // Prepara una cadena para correcciones.
 assert.equal(l.buscar(() => true), null); // Busca en vacío.
 assert.equal(l.eliminar(() => true), null); // Intenta borrar en vacío.

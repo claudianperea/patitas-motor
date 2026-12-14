@@ -1,6 +1,6 @@
 # Bitácora de Patitas
 
-Claudia Andrea Perea Mosquera · Tesla · AM · RIWI  
+Claudia Andrea Perea Mosquera · Tesla · AM · RIWI
 Algoritmia 2 · Trayecto 2 · Semana 2
 
 
@@ -163,4 +163,27 @@ Para Lola, Toby y Mía coinciden tamaños, costos, primera vacuna e impresión i
 Con 100.000 nodos y Node v24.24.0, el contador almacenado devolvió 100.000. La llamada recursiva produjo `RangeError Maximum call stack size exceeded`. Cada llamada pendiente ocupa espacio hasta regresar y la pila se agotó. El límite exacto depende del entorno.
 
 Para el motor elijo obtenerTamanio en O(1), suma con recorrer y búsqueda iterativa para evitar el límite de llamadas. Conservo imprimirAlReves recursivo para las fichas cortas de la actividad. Para historiales grandes elegiría recorrer una copia en sentido inverso, a costa de memoria adicional.
+
+### 12 · Demostración v1.0
+
+La demostración conecta las estructuras en cinco secciones. El reporte separa la tarifa individual de Gata ($280.000) del paquete completo ($702.000). Las pruebas se ejecutan por grupos independientes para localizar un fallo sin interrumpir los demás.
+
+## Cierre de la semana
+
+|MR|Resultado|Decisión y motivo|
+|---|---|---|
+|01|Tres visitas de Lola|Nodo para enlazar una atención con la siguiente|
+|02|Inserciones en ambos extremos|Cabeza y cola evitan recorridos|
+|03|Correcciones de historial|Conservar el anterior permite saltar un nodo|
+|04|Reporte de tres mascotas|Map separa las listas por nombre|
+|05|Medición de turnos|Cola FIFO para retirar sin desplazar datos|
+|06|Atención del sábado|Dos colas preservan el orden de cada prioridad|
+|07|Edición reversible|Dos pilas recuperan la acción más reciente|
+|08|Siete consultas registradas|Editor sobre listas para corregir la ficha sin duplicados|
+|09|Catálogo ampliable|Árbol recursivo para admitir niveles distintos|
+|10|Consultas y descuentos|Recorrido por ramas y una sola rebaja al final|
+|11|Comparación de recorridos|Iteración para historiales largos y recursión para observar el retorno|
+|12|Motor integrado|Módulos de dominio separados de las estructuras para probarlos por partes|
+
+La diferencia más importante aparece al comparar dos operaciones que parecen iguales. Sacar el primer turno de una cola enlazada solo cambia referencias. Quitar el primero de un arreglo puede desplazar miles de datos. En el historial ocurre otro límite práctico. Contar las visitas recursivamente produce el mismo valor en listas cortas, pero el contador almacenado sigue funcionando cuando se agota la pila de llamadas.
 

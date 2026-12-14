@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict"); // Importa assert para usarlo en este archivo.
-const { Pila } = require("../src/Pila"); // Importa Pila para usarlo en este archivo.
-const { Editor } = require("../src/Editor"); // Importa Editor para usarlo en este archivo.
+const { Pila } = require("../src/estructuras/Pila"); // Importa Pila para usarlo en este archivo.
+const { Editor } = require("../src/dominio/Editor"); // Importa Editor para usarlo en este archivo.
 const p = new Pila(); // Prepara la prueba LIFO.
 assert.equal(p.desapilar(),null); // Prueba la extracción vacía.
 p.apilar("A"); // Guarda el primer valor.
@@ -15,7 +15,7 @@ function comprobar(texto,d,r) { // Valida el historial y las dos pilas.
     assert.deepEqual(e.registro.historiales.get("Lola").aArreglo(),[...texto]); // Comprueba el orden de las visitas.
     assert.equal(e.hechas.tamanio(),d); // Revisa acciones pendientes de deshacer.
     assert.equal(e.revertidas.tamanio(),r); // Revisa acciones que pueden repetirse.
-} // Termina este bloque.
+} // Termina la función comprobar.
 e.agregar("Lola","A"); // Registra A.
 comprobar("A",1,0); // Valida el primer paso.
 e.agregar("Lola","B"); // Registra B.

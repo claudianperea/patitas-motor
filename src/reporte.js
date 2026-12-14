@@ -1,4 +1,4 @@
-const { RegistroClinico } = require("./RegistroClinico"); // Importa RegistroClinico para usarlo en este archivo.
+const { RegistroClinico } = require("./dominio/RegistroClinico"); // Importa RegistroClinico para usarlo en este archivo.
 function cargar() { // Crea un registro independiente con los datos de la guía.
     const registro = new RegistroClinico(); // Inicia el archivo clínico.
     registro.registrarAtencion("Lola", {fecha:"02/02", motivo:"Vacunación anual", veterinario:"Dra. Ríos", costo:85000}); // Registra vacunación anual de Lola.
@@ -10,7 +10,7 @@ function cargar() { // Crea un registro independiente con los datos de la guía.
     registro.registrarAtencion("Mía", {fecha:"18/02", motivo:"Esterilización", veterinario:"Dra. Ríos", costo:280000}); // Registra esterilización de Mía.
     registro.registrarAtencion("Mía", {fecha:"25/02", motivo:"Control posquirúrgico", veterinario:"Dra. Ríos", costo:0}); // Registra control posquirúrgico de Mía.
     return registro; // Entrega las ocho visitas agrupadas.
-} // Termina este bloque.
+} // Termina la función cargar.
 function mostrar(registro) { // Resume cada historial en orden de llegada.
     for (const [nombre, lista] of registro.historiales) { // Obtiene el nombre y su cadena.
         console.log(nombre, "· Atenciones:", lista.obtenerTamanio()); // Presenta la cantidad de visitas.
@@ -23,7 +23,7 @@ function mostrar(registro) { // Resume cada historial en orden de llegada.
         }); // Termina el recorrido individual.
         const vacuna = lista.buscar(a => a === ultima); // Recupera por identidad la última vacuna marcada.
         console.log("Total conocido: $"+total.toLocaleString("es-CO"), "Última vacunación:", vacuna?.fecha ?? "sin registro"); // Presenta el balance y la fecha disponible.
-    } // Termina este bloque.
-} // Termina este bloque.
+    } // Termina el ciclo.
+} // Termina la función mostrar.
 if (require.main === module) mostrar(cargar()); // Ejecuta el reporte solo al abrir este archivo directamente.
 module.exports = { cargar, mostrar }; // Expone la interfaz pública del módulo.
