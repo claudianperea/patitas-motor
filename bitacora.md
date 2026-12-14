@@ -89,3 +89,20 @@ Cada consulta ocupa veinte minutos. Al quedar libre el consultorio incorporo las
 
 Rocky llega justo a las 9:00 y pasa antes que Max. Urgencias promedia 25/3 = 8,33 minutos. Generales promedia 235/4 = 58,75 minutos. La última consulta termina a las 10:20. Las pruebas confirman los siete inicios y esperas calculados.
 
+### 07 · Dos pilas para editar
+
+Elegí nodos porque apilar y desapilar solo cambian el tope en O(1). Guardo la posición para que deshacer un borrado devuelva A delante de B. El tope se lee a la derecha. + indica alta y − indica eliminación.
+
+|Paso|Historial|Deshacer|Rehacer|
+|---|---|---|---|
+|Agregar A|A|+A|—|
+|Agregar B|AB|+A +B|—|
+|Eliminar A|B|+A +B −A|—|
+|Deshacer|AB|+A +B|−A|
+|Deshacer|A|+A|−A +B|
+|Rehacer|AB|+A +B|−A|
+|Agregar C|ABC|+A +B +C|—|
+|Rehacer|ABC|+A +B +C|—|
+
+Agregar C reemplaza la pila de rehacer. La última solicitud devuelve false sin modificar ABC.
+
