@@ -76,5 +76,35 @@ class ListaEnlazada { // Define el comportamiento de ListaEnlazada.
         } // Termina este bloque.
         return null; // Indica que no hubo eliminación.
     } // Termina este bloque.
+    tamanioRecursivo() { // Cuenta los nodos mediante llamadas sucesivas.
+        function contar(nodo) { // Reduce el problema a la cadena restante.
+            if (!nodo) return 0; // La cadena vacía no aporta nodos.
+            return 1+contar(nodo.siguiente); // Suma el nodo actual al resto.
+        } // Termina este bloque.
+        return contar(this.cabeza); // Cuenta desde el inicio.
+    } // Termina este bloque.
+    costoTotalRecursivo() { // Acumula importes conocidos.
+        function sumar(nodo) { // Procesa una visita por llamada.
+            if (!nodo) return 0; // Termina al salir de la lista.
+            return (nodo.dato.costo ?? 0)+sumar(nodo.siguiente); // Añade el costo al subtotal posterior.
+        } // Termina este bloque.
+        return sumar(this.cabeza); // Calcula el importe del historial.
+    } // Termina este bloque.
+    buscarRecursivo(condicion) { // Busca la primera coincidencia.
+        function buscar(nodo) { // Examina el candidato actual.
+            if (!nodo) return null; // Indica que se agotó la lista.
+            if (condicion(nodo.dato)) return nodo.dato; // Corta el recorrido al encontrar el dato.
+            return buscar(nodo.siguiente); // Delega la búsqueda restante.
+        } // Termina este bloque.
+        return buscar(this.cabeza); // Comienza en la visita inicial.
+    } // Termina este bloque.
+    imprimirAlReves() { // Muestra las visitas desde la más reciente.
+        function imprimir(nodo) { // Retiene una visita por llamada.
+            if (!nodo) return; // Detiene el descenso al llegar a null.
+            imprimir(nodo.siguiente); // Imprime primero todos los sucesores.
+            console.log(nodo.dato); // Muestra esta visita al regresar.
+        } // Termina este bloque.
+        imprimir(this.cabeza); // Inicia la impresión sin modificar enlaces.
+    } // Termina este bloque.
 } // Termina este bloque.
 module.exports = { ListaEnlazada }; // Expone la interfaz pública del módulo.

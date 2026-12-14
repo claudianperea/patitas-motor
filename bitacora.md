@@ -149,3 +149,18 @@ La búsqueda devuelve el primer servicio encontrado. La ruta de Gata es Patitas 
 
 En Cirugías sumo $630.000 de esterilizaciones y $150.000 de limpieza. El paquete cuesta $780.000 × 0,90 = $702.000. Si descuento en cada hija y otra vez en la categoría, obtengo ($567.000 + $135.000) × 0,90 = $631.800. Se perderían $70.200 adicionales y las ramas más profundas recibirían más descuentos. Por eso la recursión solo suma.
 
+### 11 · Recursión en historiales
+
+Para Lola, Toby y Mía coinciden tamaños, costos, primera vacuna e impresión inversa. En Lola las llamadas bajan de febrero a marzo y mayo. Cuando aparece null, cada llamada continúa después de su llamada hija e imprime mayo, marzo y febrero. La pila del motor conserva las visitas pendientes.
+
+|Operación|Tiempo iterativo|Memoria auxiliar iterativa|Tiempo recursivo|Memoria auxiliar recursiva|
+|---|---|---|---|---|
+|Contar recorriendo|O(n)|O(1)|O(n)|O(n)|
+|Sumar|O(n)|O(1)|O(n)|O(n)|
+|Buscar en peor caso|O(n)|O(1)|O(n)|O(n)|
+|Imprimir al revés con copia iterativa o llamadas|O(n)|O(n)|O(n)|O(n)|
+
+Con 100.000 nodos y Node v24.24.0, el contador almacenado devolvió 100.000. La llamada recursiva produjo `RangeError Maximum call stack size exceeded`. Cada llamada pendiente ocupa espacio hasta regresar y la pila se agotó. El límite exacto depende del entorno.
+
+Para el motor elijo obtenerTamanio en O(1), suma con recorrer y búsqueda iterativa para evitar el límite de llamadas. Conservo imprimirAlReves recursivo para las fichas cortas de la actividad. Para historiales grandes elegiría recorrer una copia en sentido inverso, a costa de memoria adicional.
+
