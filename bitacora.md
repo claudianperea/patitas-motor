@@ -120,3 +120,26 @@ La primera visita se cargó en Lola por error simulado. Deshacer la devolvió a 
 |Pila|LIFO, último cambio primero|Apilar, desapilar, ver tope, consultar vacío y tamaño O(1)|
 |Editor|Dos pilas de acciones|Alta O(1) promedio. Eliminar, deshacer y rehacer hasta O(n) al localizar una posición|
 
+## Día 3 · Recursión
+
+### 09 · Catálogo
+
+|Función|Caso base en una hoja|Reducción|Combinación|
+|---|---|---|---|
+|contarServicios|Cantidad local|Contar cada hija|Sumar locales y resultados|
+|listarCatalogo|Imprimir nombre y precios locales|Visitar cada hija con nivel + 1|Mostrar ramas bajo su categoría|
+|profundidad|Retornar 1|Medir cada hija|Sumar 1 al máximo inferior|
+
+Pila de llamadas de Cirugías, con el tope a la derecha.
+
+|Evento|Pila|Resultado|
+|---|---|---|
+|Entrar|Cirugías|0 locales|
+|Bajar|Cirugías → Esterilización|2 locales|
+|Volver|Cirugías|0 + 2 = 2|
+|Bajar|Cirugías → Limpieza dental|1 local|
+|Volver|Cirugías|2 + 1 = 3|
+|Retornar|Vacía|3 servicios|
+
+La raíz cuenta como nivel 1. El catálogo original tiene 9 servicios y 3 niveles. En una copia añadí Oftalmología bajo Especializada con un examen ilustrativo de $160.000. Las mismas funciones muestran 10 servicios, 4 niveles y la sangría adicional.
+
