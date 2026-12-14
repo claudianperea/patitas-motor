@@ -143,3 +143,9 @@ Pila de llamadas de Cirugías, con el tope a la derecha.
 
 La raíz cuenta como nivel 1. El catálogo original tiene 9 servicios y 3 niveles. En una copia añadí Oftalmología bajo Especializada con un examen ilustrativo de $160.000. Las mismas funciones muestran 10 servicios, 4 niveles y la sangría adicional.
 
+### 10 · Consultas y paquetes
+
+La búsqueda devuelve el primer servicio encontrado. La ruta de Gata es Patitas → Cirugías → Esterilización → Gata. Peluquería devuelve null. Entre $80.000 y $150.000 aparecen Consulta a domicilio, Dermatología, Cardiología, Con anestesia y Triple felina.
+
+En Cirugías sumo $630.000 de esterilizaciones y $150.000 de limpieza. El paquete cuesta $780.000 × 0,90 = $702.000. Si descuento en cada hija y otra vez en la categoría, obtengo ($567.000 + $135.000) × 0,90 = $631.800. Se perderían $70.200 adicionales y las ramas más profundas recibirían más descuentos. Por eso la recursión solo suma.
+
