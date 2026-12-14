@@ -53,3 +53,23 @@ El Map separa las mascotas y cada lista conserva el orden de registro. Con datos
 
 El arreglo permite saltar a una posición. Al modificar su inicio suele desplazar los demás datos. La lista solo cambia enlaces.
 
+## Día 2 · Turnos y correcciones
+
+### 05 · Sala de espera FIFO
+
+|Paso|Orden|Frente|Final|
+|---|---|---|---|
+|Entra Lola|Lola|Lola|Lola|
+|Entra Toby|Lola → Toby|Lola|Toby|
+|Entra Mía|Lola → Toby → Mía|Lola|Mía|
+|Sale Lola|Toby → Mía|Toby|Mía|
+
+Medición de 100.000 turnos con Node v24.24.0 y `node pruebas/medir.js`. Los tiempos en milisegundos varían según equipo y ejecución. Ambas salidas verifican el orden.
+
+|Estructura|Carga (ms)|Vaciado (ms)|
+|---|---:|---:|
+|Nodos|12.50|5.63|
+|Arreglo|7.42|3029.96|
+
+Encolar y desencolar cambian referencias en O(1). push cuesta O(1) amortizado y shift puede mover los elementos restantes en O(n). Vaciar la cola cuesta O(n) y repetir shift puede costar O(n²). Consultar el frente, el tamaño o el estado vacío cuesta O(1) en ambas. Las dos almacenan O(n) datos.
+
