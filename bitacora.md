@@ -17,3 +17,15 @@ flowchart LR
 
 Al cambiar el siguiente de la vacunación a null, el recorrido termina después de la primera atención. Control y limpieza siguen unidos y son accesibles desde nodo2. Restaurar el enlace recupera el recorrido completo.
 
+### 02 · Insertar en los extremos
+
+C indica cabeza, F indica cola y X es el nuevo nodo. Cada fila parte del estado inicial indicado. El último enlace siempre apunta a null.
+
+|Antes|Agregar al inicio|Agregar al final|Tamaño final|
+|---|---|---|---|
+|C y F en null|C y F en X|C y F en X|1|
+|C y F en A|C(X) → F(A)|C(A) → F(X)|2|
+|C(A) → F(B)|C(X) → A → F(B)|C(A) → B → F(X)|3|
+
+En una lista vacía cambian ambas referencias. En las demás, al iniciar conecto X con la cabeza anterior y al finalizar conecto la cola anterior con X. Ambas inserciones, estaVacia y obtenerTamanio cuestan O(1). recorrer y aArreglo visitan n nodos en O(n), y el arreglo ocupa O(n) adicional.
+
