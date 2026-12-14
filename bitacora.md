@@ -39,3 +39,17 @@ En una lista vacía cambian ambas referencias. En las demás, al iniciar conecto
 
 Buscar, insertar después de una condición y eliminar por condición cuestan O(n) en el peor caso. Reconectar cuesta O(1), pero desde C no hay enlace de regreso a B. Para conocer al anterior debo caminar desde A. Si retiro el único nodo, ambos extremos quedan en null.
 
+### 04 · Registro clínico v0.1
+
+El Map separa las mascotas y cada lista conserva el orden de registro. Con datos cronológicos, marco la última vacuna y la recupero por identidad con buscar. Lola suma $275.000 (02/02), Toby $265.000 (05/04) y Mía $280.000 (sin registro). Ocho visitas suman $820.000.
+
+|Operación|Lista con cola|Arreglo dinámico|
+|---|---|---|
+|Agregar al final|O(1)|O(1) amortizado|
+|Agregar al inicio|O(1)|O(n)|
+|Acceder a k|O(k), hasta O(n)|O(1)|
+|Buscar por condición|O(n)|O(n)|
+|Eliminar la primera|O(1)|O(n)|
+
+El arreglo permite saltar a una posición. Al modificar su inicio suele desplazar los demás datos. La lista solo cambia enlaces.
+
