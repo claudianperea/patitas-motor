@@ -10,3 +10,13 @@ const sala = new Recepcion(); // Prueba la prioridad entre turnos simultáneos.
 for (const turno of [orden[0],orden[1],orden[2]]) sala.registrarLlegada(turno); // Coloca un general y dos urgencias.
 for (const i of [1,2,0]) assert.equal(sala.llamarSiguiente(),orden[i]); // Respeta FIFO dentro de urgencias.
 assert.equal(sala.llamarSiguiente(),null); // Comprueba la salida de sala vacía.
+const { Editor } = require("../src/Editor"); // Importa Editor para usarlo en este archivo.
+const { cargar } = require("../src/reporte"); // Importa cargar para usarlo en este archivo.
+const editor = new Editor(cargar()); // Parte de los historiales iniciales.
+simular(undefined,editor); // Procesa los siete turnos.
+const fichas = editor.registro.historiales; // Obtiene los historiales finales.
+assert.equal(fichas.get("Lola").tamanio,3); // Verifica la corrección del alta equivocada.
+for (const t of orden) { // Revisa una a una las siete consultas.
+    assert.equal(fichas.get(t.mascota).cola.dato.motivo,t.motivo); // Relaciona paciente y motivo.
+} // Termina este bloque.
+assert.equal([...fichas.values()].reduce((n,l)=>n+l.tamanio,0),15); // Comprueba ocho visitas originales más siete nuevas.

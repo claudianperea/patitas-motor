@@ -106,3 +106,17 @@ Elegí nodos porque apilar y desapilar solo cambian el tope en O(1). Guardo la p
 
 Agregar C reemplaza la pila de rehacer. La última solicitud devuelve false sin modificar ABC.
 
+### 08 · Integración v0.2
+
+La primera visita se cargó en Lola por error simulado. Deshacer la devolvió a sus tres entradas. El alta correcta dejó a Toby con cuatro. Al retirar y repetir la visita de Nala, el total volvió a 15. El aviso de sala vacía acompaña el retorno null.
+
+|Estructura|Principio y uso|Operaciones y tiempo|
+|---|---|---|
+|Nodo|Enlace a un sucesor|Crear y leer O(1)|
+|ListaEnlazada|Secuencial, visitas en orden|Insertar en extremos, consultar tamaño y vacío O(1). Buscar, recorrer, convertir, insertar tras condición y eliminar O(n) en peor caso|
+|Map de RegistroClinico|Clave por mascota|Consultar y registrar O(1) promedio con tabla hash|
+|Cola|FIFO, espera por llegada|Encolar, desencolar, ver frente, consultar vacío y tamaño O(1)|
+|Recepcion|Dos colas FIFO, prioridad de urgencias|Registrar y llamar O(1)|
+|Pila|LIFO, último cambio primero|Apilar, desapilar, ver tope, consultar vacío y tamaño O(1)|
+|Editor|Dos pilas de acciones|Alta O(1) promedio. Eliminar, deshacer y rehacer hasta O(n) al localizar una posición|
+

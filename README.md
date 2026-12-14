@@ -11,3 +11,7 @@ Motor para una clínica veterinaria de Envigado. Usa JavaScript con Node.js sin 
 
 El Map de RegistroClinico asigna una ListaEnlazada de nodos por mascota. Ejecuta `node pruebas/lista.js` para validar enlaces y `node src/reporte.js` para consultar las ocho visitas.
 
+## Mañana v0.2
+
+Ejecuta `node src/simulacion.js` para ver la prioridad de las dos colas, el editor con dos pilas y las fichas corregidas. Los tutores son ilustrativos. La agenda no indica fecha exacta, veterinario ni costo. Las consultas nuevas muestran sábado y hora, equipo de turno y tarifa desconocida. El balance suma solo valores conocidos.
+
