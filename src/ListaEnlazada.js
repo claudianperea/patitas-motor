@@ -37,5 +37,44 @@ class ListaEnlazada { // Define el comportamiento de ListaEnlazada.
     obtenerTamanio() { // Consulta la cantidad almacenada.
         return this.tamanio; // Evita recorrer los enlaces.
     } // Termina este bloque.
+    buscar(condicion) { // Localiza el primer dato que cumpla el criterio.
+        let actual = this.cabeza; // Empieza por la primera visita.
+        while (actual) { // Examina los nodos disponibles.
+            if (condicion(actual.dato)) return actual.dato; // Detiene la búsqueda al encontrar el dato.
+            actual = actual.siguiente; // Prueba el siguiente enlace.
+        } // Termina este bloque.
+        return null; // Indica que no hubo coincidencias.
+    } // Termina este bloque.
+    insertarDespuesDe(condicion, dato) { // Añade un dato tras la primera coincidencia.
+        let actual = this.cabeza; // Empieza en el primer nodo.
+        while (actual) { // Busca el punto de inserción.
+            if (condicion(actual.dato)) { // Selecciona el nodo anterior al nuevo.
+                const nuevo = new Nodo(dato); // Construye la entrada.
+                nuevo.siguiente = actual.siguiente; // Conserva la parte derecha de la cadena.
+                actual.siguiente = nuevo; // Intercala el nuevo nodo.
+                if (actual === this.cola) this.cola = nuevo; // Extiende el extremo si corresponde.
+                this.tamanio++; // Registra la inserción.
+                return true; // Confirma el cambio.
+            } // Termina este bloque.
+            actual = actual.siguiente; // Continúa la búsqueda.
+        } // Termina este bloque.
+        return false; // Deja intacta la lista sin coincidencias.
+    } // Termina este bloque.
+    eliminar(condicion) { // Retira solo el primer dato que coincida.
+        let actual = this.cabeza; // Examina primero la cabeza.
+        let anterior = null; // La cabeza carece de predecesor.
+        while (actual) { // Recorre hasta encontrar el dato.
+            if (condicion(actual.dato)) { // Decide qué enlace modificar.
+                if (!anterior) this.cabeza = actual.siguiente; // Salta la cabeza eliminada.
+                else anterior.siguiente = actual.siguiente; // Une los vecinos del nodo retirado.
+                if (actual === this.cola) this.cola = anterior; // Retrocede la cola incluso si queda vacía.
+                this.tamanio--; // Descuenta una entrada.
+                return actual.dato; // Entrega el dato retirado.
+            } // Termina este bloque.
+            anterior = actual; // Recuerda el predecesor.
+            actual = actual.siguiente; // Avanza al candidato siguiente.
+        } // Termina este bloque.
+        return null; // Indica que no hubo eliminación.
+    } // Termina este bloque.
 } // Termina este bloque.
 module.exports = { ListaEnlazada }; // Expone la interfaz pública del módulo.

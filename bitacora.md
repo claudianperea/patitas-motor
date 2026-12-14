@@ -29,3 +29,13 @@ C indica cabeza, F indica cola y X es el nuevo nodo. Cada fila parte del estado 
 
 En una lista vacía cambian ambas referencias. En las demás, al iniciar conecto X con la cabeza anterior y al finalizar conecto la cola anterior con X. Ambas inserciones, estaVacia y obtenerTamanio cuestan O(1). recorrer y aArreglo visitan n nodos en O(n), y el arreglo ocupa O(n) adicional.
 
+### 03 · Corregir una cadena
+
+|Retiro desde A → B → C|Resultado|Referencia que cambia|
+|---|---|---|
+|Cabeza A|B → C|Cabeza pasa a B|
+|Intermedio B|A → C|A apunta a C|
+|Cola C|A → B|B apunta a null y queda como cola|
+
+Buscar, insertar después de una condición y eliminar por condición cuestan O(n) en el peor caso. Reconectar cuesta O(1), pero desde C no hay enlace de regreso a B. Para conocer al anterior debo caminar desde A. Si retiro el único nodo, ambos extremos quedan en null.
+
