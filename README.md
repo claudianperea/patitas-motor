@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Patitas Motor v1.0
 
 Claudia Andrea Perea Mosquera · Tesla · AM · RIWI
@@ -155,4 +154,4 @@ node src/reporte.js
 ## Versión
 
 v0.1
->>>>>>> 626abcbd371b1d1c692752b3b52bfe8db30bcb64
+
