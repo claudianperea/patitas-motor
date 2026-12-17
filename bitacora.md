@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Bitácora de Patitas
 
 Claudia Andrea Perea Mosquera · Tesla · AM · RIWI
@@ -236,4 +235,3 @@ flowchart TD
     C["Nodo 2: Control de peso"] --> D["Nodo 3: Limpieza dental"]
     D --> F[null]
 ```
->>>>>>> 626abcbd371b1d1c692752b3b52bfe8db30bcb64
