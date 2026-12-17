@@ -1,21 +1,28 @@
-const assert = require("node:assert/strict"); // Importa assert para usarlo en este archivo.
-const { Pila } = require("../src/estructuras/Pila"); // Importa Pila para usarlo en este archivo.
-const { Editor } = require("../src/dominio/Editor"); // Importa Editor para usarlo en este archivo.
-const p = new Pila(); // Prepara la prueba LIFO.
+const assert = require("node:assert/strict");
+const { Pila } = require("../src/estructuras/Pila");
+const { Editor } = require("../src/dominio/Editor");
+
+const p = new Pila();
+
 assert.equal(p.desapilar(),null); // Prueba la extracción vacía.
 p.apilar("A"); // Guarda el primer valor.
 p.apilar("B"); // Coloca B encima.
+
 assert.equal(p.verTope(),"B"); // Consultar deja B en su sitio.
 assert.equal(p.tamanio(),2); // Verifica ambos elementos.
 assert.deepEqual([p.desapilar(),p.desapilar()],["B","A"]); // Recupera en orden inverso.
 assert.ok(p.estaVacia()); // Confirma el vaciado.
+
 const e = new Editor(); // Inicia un registro sin cambios.
+
 assert.equal(e.deshacer(),false); // Comprueba deshacer en vacío.
+
 function comprobar(texto,d,r) { // Valida el historial y las dos pilas.
     assert.deepEqual(e.registro.historiales.get("Lola").aArreglo(),[...texto]); // Comprueba el orden de las visitas.
     assert.equal(e.hechas.tamanio(),d); // Revisa acciones pendientes de deshacer.
     assert.equal(e.revertidas.tamanio(),r); // Revisa acciones que pueden repetirse.
 } // Termina la función comprobar.
+
 e.agregar("Lola","A"); // Registra A.
 comprobar("A",1,0); // Valida el primer paso.
 e.agregar("Lola","B"); // Registra B.
